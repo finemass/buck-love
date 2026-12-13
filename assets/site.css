@@ -328,7 +328,28 @@ footer p{font-size:13px;margin-top:20px;color:#a7a39e}
 .downloads b{display:flex;align-items:center;gap:6px;font:500 12px var(--mono)}
 .downloads a:hover,.downloads a:focus-visible{background:#ffae6926;border-color:var(--amber)}
 .downloads a:hover b{color:#ffd6b4}
-#beta-notes{display:block;margin:18px 0 0;color:#c7bcb1;font-size:13px;line-height:1.75}
+.startup{margin:27px 0 0;scroll-margin-top:18px}
+#downloads{scroll-margin-top:18px}
+.startup h4{font-size:18px;letter-spacing:-.035em;margin:0 0 6px}
+.startup p,.startup ol,.buffer-note{font-size:14px;line-height:1.73;color:#c9c1bb;letter-spacing:-.015em;text-wrap:pretty}
+.startup #beta-notes{margin:0 0 15px}
+.startup details{border-top:1px solid var(--line)}
+.startup details:last-child{border-bottom:1px solid var(--line)}
+.startup summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:13px 0;list-style:none;color:var(--amber);font-weight:550;font-size:15px;line-height:1.5}
+.startup summary::-webkit-details-marker{display:none}
+.startup summary::after{content:"";flex:0 0 13px;height:13px;background:linear-gradient(currentColor 0 0) center/100% 1.5px no-repeat,linear-gradient(currentColor 0 0) center/1.5px 100% no-repeat;margin-right:4px}
+.startup details[open] summary::after{background-size:100% 1.5px,0 0}
+.startup summary:hover{color:var(--paper)}
+.startup details>div{padding:0 2px 20px 0}
+.startup ol{margin:0;padding-left:1.45em}
+.startup li::marker{color:var(--amber);font-weight:600}
+.startup li+li{margin-top:9px}
+.startup strong{color:var(--paper);font-weight:600}
+.startup details p{margin:13px 0 0}
+.startup details span{display:block;font-size:12px;color:#bfb4aa;margin-top:18px}
+.startup code{display:block;margin-top:5px;font:12px/1.58 var(--mono);color:#ded9d1;word-break:break-all;letter-spacing:0;user-select:all}
+.buffer-note{display:block;margin-top:15px;font-size:13px}
+@media(max-width:370px){.startup summary{font-size:14px;gap:7px}}
 @media(max-width:540px){.downloads b{font-size:11px;gap:3px}.downloads .ico{width:16px}.downloads small{line-height:1.4}.downloads a{gap:6px}.downloads b{flex:none}}
 
 .manual{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5%;align-items:center;max-width:1020px;margin:36px auto 0;padding:46px 0 0;border-top:1px solid #ffffff4a}
