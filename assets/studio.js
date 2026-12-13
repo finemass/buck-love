@@ -123,7 +123,7 @@
   let last='', queued=false;
   function render(){
     queued=false;
-    if(!photo.naturalWidth || !room.clientWidth)return;
+    if(!photo.complete || !photo.naturalWidth || !room.clientWidth)return;
     const width=room.clientWidth,height=room.clientHeight;
     const frame=photo.offsetWidth, axis=photo.offsetTop;
     const amp=Number.parseFloat(getComputedStyle(room).getPropertyValue('--side-amp'))/100;
@@ -131,7 +131,6 @@
     const edge=Math.round(w*amp);
     const key=[width,height,w,edge,axis,devicePixelRatio].join('/');
     if(last===key)return;
-    last=key;
     compose(w,edge);
     const ratio=Math.min(devicePixelRatio*1.5,w/width,3700/height);
     canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
@@ -153,9 +152,10 @@
     ctx.drawImage(surface,0,top,cw,h);
     foreground(top,h);
     surface.width=strip.width=1;
+    last=key;
   }
   function schedule(){if(!queued){queued=true;requestAnimationFrame(render)}}
-  photo.addEventListener('load',render,{once:true});
+  photo.addEventListener('load',schedule,{once:true});
   new ResizeObserver(schedule).observe(room);
   window.addEventListener('resize',schedule,{passive:true});
   render();
