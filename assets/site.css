@@ -330,3 +330,14 @@ footer p{font-size:13px;margin-top:20px;color:#a7a39e}
 .downloads a:hover b{color:#ffd6b4}
 #beta-notes{display:block;margin:18px 0 0;color:#c7bcb1;font-size:13px;line-height:1.75}
 @media(max-width:540px){.downloads b{font-size:11px;gap:3px}.downloads .ico{width:16px}.downloads small{line-height:1.4}.downloads a{gap:6px}.downloads b{flex:none}}
+
+.manual{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5%;align-items:center;max-width:1020px;margin:36px auto 0;padding:46px 0 0;border-top:1px solid #ffffff4a}
+.manual .downloads{margin:0}
+.manual h2{font-size:clamp(28px,2.65vw,42px);letter-spacing:-.055em;margin:17px 0 14px}
+.manual p{font-size:clamp(16px,1.22vw,21px);color:var(--muted);line-height:1.7;max-width:27em;text-wrap:pretty}
+@media(max-width:740px),(max-aspect-ratio:4/5) and (max-width:1050px){
+ .manual{display:block;margin-top:8px;padding-top:30px}
+ .manual h2{margin-top:15px}
+ .manual p{font-size:16px}
+ .manual .downloads{margin-top:21px}
+}
