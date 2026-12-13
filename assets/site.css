@@ -299,7 +299,7 @@ footer p{font-size:13px;margin-top:20px;color:#a7a39e}
 @media (scripting:none){.room{background:url(room.webp) center / cover}.stage::after{background:#140c0880}}
 
 .downloads{display:grid;gap:12px;margin:24px 0 0}
-.downloads button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;border-radius:16px;padding:17px 21px;background:#fff1;border:1px solid #ffffff30;cursor:not-allowed;color:#ede5de;-webkit-text-fill-color:currentColor;opacity:1;font-weight:650;font-size:18px}
+.downloads a{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;border-radius:16px;padding:17px 21px;background:#fff1;border:1px solid #ffffff30;transition:background .2s,border-color .2s;color:#ede5de;-webkit-text-fill-color:currentColor;opacity:1;font-weight:650;font-size:18px}
 .downloads b{color:var(--amber);font-size:14px;white-space:nowrap;font-weight:550}
 .downloads small{display:block;font-size:13px;font-weight:400;color:#c4bab0;letter-spacing:0;margin-top:4px}
 .send{margin:24px 0 0}
@@ -308,7 +308,7 @@ footer p{font-size:13px;margin-top:20px;color:#a7a39e}
 .spec dt{padding-right:14px}
 .spec dt small{line-height:1.5}
 @media(max-width:490px){
- .downloads button{padding:15px;font-size:16px}
+ .downloads a{padding:15px;font-size:16px}
  .downloads small{font-size:12px}
  .spec dt small{max-width:10em}
  .spec dl{font-size:15px;grid-template-columns:minmax(105px,38%) minmax(0,1fr)}
@@ -321,6 +321,12 @@ footer p{font-size:13px;margin-top:20px;color:#a7a39e}
  .actions{margin-top:26px}
  .actions>div{padding:22px 0}
  .downloads{margin-top:17px;gap:10px}
- .downloads button{padding:13px}
+ .downloads a{padding:13px}
  .send{margin-top:18px}
 }
+
+.downloads b{display:flex;align-items:center;gap:6px;font:500 12px var(--mono)}
+.downloads a:hover,.downloads a:focus-visible{background:#ffae6926;border-color:var(--amber)}
+.downloads a:hover b{color:#ffd6b4}
+#beta-notes{display:block;margin:18px 0 0;color:#c7bcb1;font-size:13px;line-height:1.75}
+@media(max-width:540px){.downloads b{font-size:11px;gap:3px}.downloads .ico{width:16px}.downloads small{line-height:1.4}.downloads a{gap:6px}.downloads b{flex:none}}

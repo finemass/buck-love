@@ -8,7 +8,7 @@
 <title>I got your buck love — 듀얼 앰프 기타 플러그인 | 무료 베타</title>
 <meta name="description" content="여섯 개의 페달, 두 대의 앰프, 채널별 스튜디오 콘솔을 담은 기타 플러그인 I got your buck love의 무료 베타를 소개합니다.">
 <link rel="icon" href="assets/icon.png" type="image/png">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=2">
 <script src="assets/studio.js?v=2" defer></script>
 <script src="assets/site.js" defer></script>
 </head>
@@ -167,11 +167,12 @@
       <div class="actions">
         <div>
           <h3>무료 베타 다운로드</h3>
-          <p id="pending">내장 캐비닛 사운드의 배포 권한과 빌드 안정성을 확인하고 있습니다.</p>
+          <p>일반판 0.3.3 RC2 · 운영체제에 맞는 ZIP 파일을 선택하세요.</p>
           <div class="downloads">
-            <button type="button" disabled aria-describedby="pending"><span>macOS 다운로드<small>Apple Silicon · Standalone / VST3 / AU</small></span><b>준비 중</b></button>
-            <button type="button" disabled aria-describedby="pending"><span>Windows 다운로드<small>x64 · Standalone / VST3</small></span><b>준비 중</b></button>
+            <a href="https://github.com/finemass/buck-love/releases/download/v0.3.3-rc2/I-got-your-buck-love-0.3.3-RC2-macOS-arm64.zip" aria-describedby="beta-notes"><span>macOS 다운로드<small>Apple Silicon · Standalone / VST3 / AU</small></span><b>ZIP · 242 MB <svg class="ico down" aria-hidden="true"><use href="#arrow"/></svg></b></a>
+            <a href="https://github.com/finemass/buck-love/releases/download/v0.3.3-rc2/I-got-your-buck-love-0.3.3-RC2-Windows-x64.zip" aria-describedby="beta-notes"><span>Windows 다운로드<small>x64 · Standalone / VST3</small></span><b>ZIP · 150 MB <svg class="ico down" aria-hidden="true"><use href="#arrow"/></svg></b></a>
           </div>
+          <small id="beta-notes">macOS 14.4 이상 전용 빌드는 Apple 공증 전입니다. Windows 빌드는 서명 전이며 실제 Windows에서 실행을 확인하지 않았습니다. 잔향을 최대로 설정하면 64샘플에서 소리가 끊길 수 있습니다. 처음에는 48 kHz, 512샘플을 권장합니다.</small>
         </div>
         <div id="feedback">
           <h3>피드백 보내기</h3>
