@@ -50,7 +50,7 @@ footer .brand-text{color:var(--paper);font-size:16px;font-weight:600}
 .pitch .pill{font-size:15px;padding:14px 22px}.scene{aspect-ratio:1.85}.pitch .kicker{font-size:10px}
 footer{padding:30px 0}.bar .brand{gap:6px}.bar .language{min-width:30px}}
 .pitch .price{font-size:clamp(15px,1.18vw,19px);letter-spacing:-.02em;color:#e7ded4;line-height:1.6;margin:18px 0 0}
-.price b{font:600 1.04em var(--mono);color:var(--amber);white-space:nowrap}
+
 .pitch small.note{font-size:14px;line-height:1.65;max-width:32em;color:#ccc4ba}
 .pitch small.note b{font-weight:600;color:var(--amber)}
 .pitch .pill{max-width:100%}
