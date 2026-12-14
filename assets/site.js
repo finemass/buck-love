@@ -3,15 +3,6 @@ const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const menu = $('.menu'), nav = $('nav'), header = $('header');
 const openMenuLabel = menu.getAttribute('aria-label');
-const language = $('.language');
-const languagePath = language?.getAttribute('href');
-function matchSection() {
-  if (!language) return;
-  const hash = document.getElementById(location.hash.slice(1)) ? location.hash : '';
-  language.setAttribute('href', languagePath + hash);
-}
-window.addEventListener('hashchange', matchSection);
-matchSection();
 function setOpen(open) {
   menu.setAttribute('aria-expanded', String(open));
   menu.setAttribute('aria-label', open && menu.dataset.close ? menu.dataset.close : openMenuLabel);
