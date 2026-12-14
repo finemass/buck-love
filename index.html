@@ -227,6 +227,14 @@
     </div>
   </section>
 </main>
+<script>
+  if (navigator.pdfViewerEnabled === false ||
+      (navigator.pdfViewerEnabled === undefined && !navigator.mimeTypes?.namedItem('application/pdf'))) {
+    const manualLink = document.querySelector('#manual a');
+    manualLink.href = 'manual/';
+    manualLink.removeAttribute('type');
+  }
+</script>
 <footer>
   <div class="wrap">
     <div><a href="#top" class="brand" lang="en"><img src="assets/icon.png" width="34" height="34" alt="">I got your buck love</a>
