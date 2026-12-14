@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#151312">
+<title>User Manual · I got your buck love</title>
+<link rel="icon" href="../../assets/icon.png" type="image/png">
+<link rel="alternate" hreflang="ko" href="../">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;scroll-padding-top:64px;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}
+body{margin:0;background:#191716;color:#f8f2ec}
+header{position:sticky;top:0;z-index:5;background:#100f0e;border-bottom:1px solid #ffffff25}
+nav{display:flex;align-items:center;gap:12px;max-width:925px;padding:8px 14px;margin:auto;min-height:56px}
+a{color:#ffbc7c;text-decoration:none}
+nav a{display:inline-flex;min-height:40px;align-items:center;padding:0 3px;white-space:nowrap;font-weight:600}
+.brand{font-size:16px;letter-spacing:-.04em;color:#fff;gap:9px;margin-right:auto}
+.brand img{border-radius:6px}
+select{font:inherit;border-radius:7px;border:1px solid #63544b;background:#282322;padding:6px 8px;min-height:36px;color:#fff}
+:focus-visible{outline:3px solid #ffac59;outline-offset:1px}
+main{max-width:850px;margin:10px auto 36px}
+#notice,.loading{text-align:center;padding:20px;margin:0;color:#d1c5bc}
+.page{position:relative;width:100%;aspect-ratio:4/5;margin-bottom:12px;background:#262220;overflow:hidden}
+.page canvas,.text,.links{position:absolute;inset:0;display:block;width:100%;height:100%}
+.text{overflow:hidden;line-height:1;white-space:pre;text-align:left;text-size-adjust:none;-webkit-text-size-adjust:none;transform-origin:0 0;color:transparent}
+.text span,.text br{position:absolute;white-space:pre;transform-origin:0 0;cursor:text}
+.text span:not(.markedContent){font-size:calc(var(--font-height) * var(--total-scale-factor) * var(--min-font-size,1));transform:rotate(var(--rotate,0deg)) scaleX(var(--scale-x,1)) scale(calc(1 / var(--min-font-size,1)))}
+.text ::selection{background:#f09f415e}
+.links{pointer-events:none}
+.links a{position:absolute;pointer-events:auto;border-radius:3px}
+.links a:is(:focus-visible,:hover){background:#ffac592b;outline:2px solid #e89c51;outline-offset:-2px}
+@media(max-width:600px){nav{gap:10px;font-size:14px;padding:6px 9px;flex-wrap:wrap}.brand span{display:none}select{padding:5px}main{margin-top:5px}.page{margin-bottom:6px}}
+@media(max-width:380px){nav{gap:5px;padding-inline:6px}#pdf span{display:none}}
+</style>
+<noscript><style>#notice{display:none}</style></noscript>
+</head>
+<body>
+<header>
+<nav aria-label="Manual navigation">
+  <a href="../../en/#manual" class="brand" aria-label="I got your buck love – Back to the product page"><img src="../../assets/icon.png" alt="" width="29" height="29"><span lang="en">I got your buck love</span></a>
+  <a href="#page-2">Contents</a>
+  <select aria-label="Go to page" id="picker" aria-controls="pages" disabled><option>1 / 32</option></select>
+  <a href="../en.pdf" id="pdf" type="application/pdf" aria-label="Open PDF"><span>Open&nbsp;</span>PDF</a>
+  <a href="../#page-1" id="language" lang="ko" hreflang="ko">한국어</a>
+</nav>
+</header>
+<p role="status" id="notice">Opening the user manual…</p>
+<main id="pages" aria-label="I got your buck love user manual"></main>
+<noscript><p class="loading"><a href="../en.pdf">Open the PDF</a></p></noscript>
+<script type="module" src="../reader.js?v=034"></script>
+</body>
+</html>

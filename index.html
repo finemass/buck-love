@@ -5,12 +5,23 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#09090a">
-<title>I got your buck love — 듀얼 앰프 기타 플러그인 | 무료 베타</title>
-<meta name="description" content="여섯 개의 페달, 두 대의 앰프, 채널별 스튜디오 콘솔을 담은 기타 플러그인 I got your buck love의 무료 베타를 소개합니다.">
+<title>I got your buck love — 듀얼 앰프 기타 플러그인 | 무료 베타 0.3.4</title>
+<meta name="description" content="페달 여섯 개, 두 대의 앰프, 채널별 콘솔을 담은 기타 플러그인 I got your buck love. macOS와 Windows용 무료 베타 0.3.4를 다운로드하고 한국어 사용 설명서를 확인하세요.">
+<link rel="canonical" href="https://finemass.github.io/buck-love/">
+<link rel="alternate" hreflang="ko" href="https://finemass.github.io/buck-love/">
+<link rel="alternate" hreflang="en" href="https://finemass.github.io/buck-love/en/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://finemass.github.io/buck-love/">
+<meta property="og:title" content="I got your buck love — 무료 베타 0.3.4">
+<meta property="og:description" content="페달 여섯 개와 듀얼 앰프, 콘솔까지 하나의 기타 플러그인에. macOS와 Windows에서 연주해 보세요.">
+<meta property="og:image" content="https://finemass.github.io/buck-love/assets/room.webp">
+<meta property="og:image:alt" content="스튜디오에 나란히 놓인 TRJM 100W와 Silver String 002 M7 앰프">
 <link rel="icon" href="assets/icon.png" type="image/png">
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=034">
 <script src="assets/studio.js?v=2" defer></script>
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=034" defer></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="defs">
@@ -26,8 +37,9 @@
       <a href="#formats">호환 형식</a>
       <a href="#feedback">피드백</a>
     </nav>
+    <a class="language" href="./en/" lang="en" hreflang="en" aria-label="English" title="English">EN</a>
     <a class="beta-link" href="#beta" aria-label="무료 베타 안내로 이동">무료 베타 <svg class="ico diag" aria-hidden="true"><use href="#arrow"/></svg></a>
-    <button class="menu" type="button" aria-label="메뉴 열기" aria-controls="links" aria-expanded="false"><i></i><i></i></button>
+    <button class="menu" type="button" aria-label="메뉴 열기" data-close="메뉴 닫기" aria-controls="links" aria-expanded="false"><i></i><i></i></button>
   </div>
   <div class="progress"></div>
 </header>
@@ -153,7 +165,7 @@
           <dt>권장 샘플레이트</dt>
           <dd>44.1 / 48 kHz</dd>
         </dl>
-        <small>일반판 0.3.3 RC2 기준입니다. Standalone은 독립 실행 앱이고, VST3와 AU는 DAW용 플러그인입니다. AU는 macOS에서만 지원합니다. macOS 빌드는 임시 서명 상태이며 Apple 공증을 받지 않았습니다. Windows 빌드는 실제 Windows 환경에서 실행 및 오디오 테스트를 거치지 않았습니다.</small>
+        <small>일반판 0.3.4 기준입니다. Standalone은 독립 실행 앱이고, VST3와 AU는 DAW용 플러그인입니다. AU는 macOS에서만 지원합니다. Windows에서 자동 테스트 11개와 UI·오디오 검사 71개를 통과했습니다. 두 플랫폼 모두 실제 오디오 장치와 DAW에서의 동작은 아직 검증하지 않았습니다.</small>
       </div>
     </div>
   </section>
@@ -167,14 +179,15 @@
       <div class="actions">
         <div>
           <h3>무료 베타 다운로드</h3>
-          <p>일반판 0.3.3 RC2 · 운영체제에 맞는 ZIP 파일을 선택하세요.</p>
+          <p>일반판 0.3.4 · 운영체제에 맞는 ZIP 파일을 선택하세요.</p>
           <div class="downloads" id="downloads">
-            <a href="https://github.com/finemass/buck-love/releases/download/v0.3.3-rc2/I-got-your-buck-love-0.3.3-RC2-macOS-arm64.zip" aria-describedby="beta-notes"><span>macOS 다운로드<small>Apple Silicon · Standalone / VST3 / AU</small></span><b>ZIP · 242 MB <svg class="ico down" aria-hidden="true"><use href="#arrow"/></svg></b></a>
-            <a href="https://github.com/finemass/buck-love/releases/download/v0.3.3-rc2/I-got-your-buck-love-0.3.3-RC2-Windows-x64.zip" aria-describedby="beta-notes"><span>Windows 다운로드<small>x64 · Standalone / VST3</small></span><b>ZIP · 150 MB <svg class="ico down" aria-hidden="true"><use href="#arrow"/></svg></b></a>
+            <a href="https://github.com/finemass/buck-love/releases/download/v0.3.4/I-got-your-buck-love-0.3.4-macOS-arm64.zip" aria-describedby="beta-notes"><span>macOS 다운로드<small>Apple Silicon · Standalone / VST3 / AU</small></span><b>ZIP · 242 MB <svg class="ico down" aria-hidden="true"><use href="#arrow"/></svg></b></a>
+            <a href="https://github.com/finemass/buck-love/releases/download/v0.3.4/I-got-your-buck-love-0.3.4-Windows-x64.zip" aria-describedby="beta-notes"><span>Windows 다운로드<small>x64 · Standalone / VST3</small></span><b>ZIP · 153 MB <svg class="ico down" aria-hidden="true"><use href="#arrow"/></svg></b></a>
           </div>
+          <small class="buffer-note">ZIP에는 독립 실행 앱과 플러그인만 들어 있습니다. 설치 방법은 <a href="#manual">사용 설명서</a>를 참고하세요.</small>
           <section class="startup" id="first-run" aria-labelledby="start-title">
             <h4 id="start-title">처음 실행할 때</h4>
-            <p id="beta-notes">이 베타는 Apple 공증과 Windows 코드 서명을 받지 않아 첫 실행 시 경고가 뜰 수 있습니다.</p>
+            <p id="beta-notes">macOS 빌드에는 임시 서명만 적용했고 Apple 공증을 받지 않았습니다. Windows 빌드는 코드 서명 전입니다. 처음 실행할 때 경고가 뜰 수 있습니다.</p>
             <details>
               <summary>macOS에서 ‘열지 않음’이 뜬다면</summary>
               <div>
@@ -185,7 +198,7 @@
                 </ol>
                 <p>AU나 VST3는 DAW에서 처음 불러올 때 별도 승인이 필요할 수 있습니다. 해당 플러그인을 확인한 뒤 승인하고 DAW에서 다시 검색하세요.</p>
                 <p>파일이 손상됐거나 악성 소프트웨어가 발견됐다는 경고가 뜨면 실행하지 마세요.</p>
-                <span>macOS ZIP · SHA-256</span><code>c86ce68174931fd37da9a7de88cfbd40bb58a0490901e3a89c9c7a94493c8fb7</code>
+                <span>macOS ZIP · SHA-256</span><code>6f5af4389138529e7fb59c28a786381810efe8c9d61e95caae3e516af9dc3164</code>
               </div>
             </details>
             <details>
@@ -196,8 +209,7 @@
                   <li>‘Windows의 PC 보호’ 화면이 뜨면 <strong>추가 정보</strong>에서 파일 이름을 확인하세요. 이 페이지에서 직접 받은 파일이고 출처를 신뢰할 때만 <strong>실행</strong>을 선택하세요.</li>
                   <li>실행 옵션이 없거나 악성 코드가 감지되면 중단하세요. 보안 설정은 끄지 마세요.</li>
                 </ol>
-                <p>Windows에서의 실제 실행과 오디오 동작은 아직 확인하지 않았습니다.</p>
-                <span>Windows ZIP · SHA-256</span><code>b1d9ff1a8c421ef4bc7f348accee3cee73847029ee939577308d65a51ef63a66</code>
+                <span>Windows ZIP · SHA-256</span><code>c725bdb5c880e9414e9e34a81914d6388bdf348b7c6b9e3dc7ebadd36f1d3c0e</code>
               </div>
             </details>
           </section>
@@ -207,10 +219,10 @@
           <h3>피드백 보내기</h3>
           <p>로그인 없이 익명으로 남길 수 있습니다. 이름과 이메일은 수집하지 않으며, 응답은 개발자만 확인합니다.</p>
           <a class="pill send" href="https://docs.google.com/forms/d/e/1FAIpQLSft59XZPB-a3Bicv8M4XeXC_doC9V87AMgslhkZVcojVX0BXQ/viewform" target="_blank" rel="noopener noreferrer" aria-label="익명 피드백 보내기 (Google Forms, 새 탭)">익명 피드백 보내기 <svg class="ico diag" aria-hidden="true"><use href="#arrow"/></svg></a>
-          <button type="button" class="template" aria-expanded="false" aria-controls="notes">피드백 작성 양식 보기 <span aria-hidden="true">+</span></button>
+          <button type="button" class="template" aria-expanded="false" aria-controls="notes" data-close="피드백 작성 양식 닫기">피드백 작성 양식 보기 <span aria-hidden="true">+</span></button>
           <div id="notes" hidden>
             <textarea readonly aria-label="복사용 피드백 양식" rows="6">사용한 OS와 DAW 또는 독립 실행 앱&#10;오디오 인터페이스와 샘플레이트&#10;기타와 픽업 종류&#10;페달 및 앰프 설정&#10;피킹 강도에 따라 느낀 차이&#10;불편했던 점이나 재현 방법</textarea>
-            <button class="copy" type="button">양식 복사</button><span role="status"></span>
+            <button class="copy" type="button">양식 복사</button><span role="status" data-copied="복사했습니다." data-select="선택한 텍스트를 복사해 주세요."></span>
           </div>
         </div>
       </div>
@@ -221,20 +233,13 @@
           <p>기타 입력부터 페달, 듀얼 앰프, 콘솔까지 각 노브의 역할과 조절 범위를 실제 화면과 함께 설명합니다.</p>
         </div>
         <div class="downloads">
-          <a href="manual/ko.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf"><span>매뉴얼 바로 보기<small>한국어 · 32쪽 · 새 탭에서 열기</small></span><b>PDF · 10.4 MB <svg class="ico" style="transform:rotate(-45deg)" aria-hidden="true"><use href="#arrow"/></svg></b></a>
+          <a href="./manual/" hreflang="ko" target="_blank" rel="noopener noreferrer"><span>매뉴얼 바로 보기<small>한국어 · 새 탭에서 열기</small></span><b>0.3.4 <svg class="ico" style="transform:rotate(-45deg)" aria-hidden="true"><use href="#arrow"/></svg></b></a>
+          <a class="pdf" href="./manual/ko.pdf?v=034" hreflang="ko" type="application/pdf" download>한국어 PDF 다운로드 <svg class="ico down" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </section>
     </div>
   </section>
 </main>
-<script>
-  if (navigator.pdfViewerEnabled === false ||
-      (navigator.pdfViewerEnabled === undefined && !navigator.mimeTypes?.namedItem('application/pdf'))) {
-    const manualLink = document.querySelector('#manual a');
-    manualLink.href = 'manual/';
-    manualLink.removeAttribute('type');
-  }
-</script>
 <footer>
   <div class="wrap">
     <div><a href="#top" class="brand" lang="en"><img src="assets/icon.png" width="34" height="34" alt="">I got your buck love</a>

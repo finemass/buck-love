@@ -25,6 +25,9 @@ header.solid{background:#0c0a09ed;backdrop-filter:blur(18px);-webkit-backdrop-fi
 .bar{width:90%;max-width:1700px;margin:auto;height:var(--head);justify-content:space-between}
 .brand{gap:11px;font-size:20px;font-weight:650;letter-spacing:-.055em;line-height:1.1}
 .brand img{width:34px;border-radius:22%;box-shadow:0 0 0 1px #fff3}
+.bar .brand,.beta-link{white-space:nowrap}
+.language{margin-left:auto;margin-right:16px;display:grid;place-items:center;min-width:40px;min-height:44px;color:#ededeb;font:600 14px/1.2 var(--mono);letter-spacing:.04em}
+.language:hover,.language:focus-visible{color:var(--amber)}
 nav{position:absolute;left:50%;transform:translateX(-50%);gap:clamp(28px,3vw,60px);font-size:15px;font-weight:500;color:#dedbd7}
 nav a{padding:12px 0;transition:color .25s}
 nav a[aria-current],nav a:hover,.scroll:hover{color:var(--amber)}
@@ -142,7 +145,8 @@ footer p{font-size:13px;margin-top:20px;color:#a7a39e}
 .up{flex:none}
 @media(max-width:1050px){
  :root{--head:70px;--side:6vw}
- nav{left:55%;gap:23px;font-size:14px}
+ nav{left:51%;gap:21px;font-size:14px}
+ .language{margin-right:9px}
  .brand{font-size:18px}
  .sequence{grid-template-columns:51% 43%;gap:6%}
 
@@ -151,7 +155,7 @@ footer p{font-size:13px;margin-top:20px;color:#a7a39e}
 @media(max-width:850px){
  :root{--head:66px}
  .bar{gap:18px;width:calc(100% - var(--side)*2)}
- .beta-link{margin-left:auto}
+ .language{margin-right:0}
  .menu{display:grid;align-content:center;justify-content:center;width:44px;height:44px;gap:6px;margin-right:-10px}
  .menu i{display:block;width:23px;height:1.5px;background:white;transition:transform .24s}
  .menu[aria-expanded="true"] i:first-child{transform:translateY(3.75px) rotate(45deg)}
@@ -209,9 +213,12 @@ footer p{font-size:13px;margin-top:20px;color:#a7a39e}
  .up{position:absolute;top:-8px;right:0}
  footer p{margin-top:26px}
 }
+@media(max-width:550px){
+ .bar{gap:9px;width:92%}
+ .language{min-width:34px;font-size:13px}
+}
 @media(max-width:490px){
  :root{--head:62px}
- .bar{gap:11px}
  .brand{gap:7px;font-size:16px}
  .brand img{width:26px}
  .beta-link{font-size:12px;padding:8px 12px;gap:5px}
@@ -220,12 +227,21 @@ footer p{font-size:13px;margin-top:20px;color:#a7a39e}
  .pill{margin-top:21px}
  .spec dt small{max-width:10em}
 }
-@media(max-width:370px){
+@media(max-width:410px){
  .bar{gap:6px}
- .brand{font-size:15px}
- .brand img{width:23px}
+ .bar .brand{font-size:15px}
+ .bar .brand img{width:23px}
  .beta-link{padding:8px 10px}
  .diag{display:none}
+}
+@media(max-width:360px){
+ .bar .brand img{display:none}
+ .bar .brand{font-size:14px}
+ .bar{width:94%;gap:4px}
+}
+@media(max-width:370px){
+ .brand{font-size:15px}
+ .brand img{width:23px}
  .intro p{font-size:13px}
  .spec dl{font-size:14px}
  .spec dt small{max-width:7em}
@@ -349,11 +365,15 @@ footer p{font-size:13px;margin-top:20px;color:#a7a39e}
 .startup details span{display:block;font-size:12px;color:#bfb4aa;margin-top:18px}
 .startup code{display:block;margin-top:5px;font:12px/1.58 var(--mono);color:#ded9d1;word-break:break-all;letter-spacing:0;user-select:all}
 .buffer-note{display:block;margin-top:15px;font-size:13px}
+.buffer-note a{color:var(--amber);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:370px){.startup summary{font-size:14px;gap:7px}}
 @media(max-width:540px){.downloads b{font-size:11px;gap:3px}.downloads .ico{width:16px}.downloads small{line-height:1.4}.downloads a{gap:6px}.downloads b{flex:none}}
 
 .manual{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5%;align-items:center;max-width:1020px;margin:36px auto 0;padding:46px 0 0;border-top:1px solid #ffffff4a}
 .manual .downloads{margin:0}
+.manual .pdf{justify-self:start;gap:8px;padding:8px 4px 8px 0;min-height:44px;border:none;background:none;color:var(--amber);font-size:14px}
+.manual .pdf:is(:hover,:focus-visible){background:none;color:#ffd6b4;text-decoration:underline;text-underline-offset:4px}
+.manual .pdf .ico{width:16px}
 .manual h2{font-size:clamp(28px,2.65vw,42px);letter-spacing:-.055em;margin:17px 0 14px}
 .manual p{font-size:clamp(16px,1.22vw,21px);color:var(--muted);line-height:1.7;max-width:27em;text-wrap:pretty}
 @media(max-width:740px),(max-aspect-ratio:4/5) and (max-width:1050px){

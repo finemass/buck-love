@@ -1,14 +1,28 @@
 const main = document.querySelector('main');
 const picker = document.getElementById('picker');
 const notice = document.getElementById('notice');
-const failText = '매뉴얼을 표시할 수 없습니다. 위의 원본 PDF를 열어 주세요.';
+const language = document.getElementById('language');
+const english = document.documentElement.lang === 'en';
+const opening = notice.textContent;
+const failText = english ? 'The manual could not be displayed. Open the PDF above.'
+                         : '매뉴얼을 표시할 수 없습니다. 위의 원본 PDF를 열어 주세요.';
+const pageNumber = () => Number(/^#page-([1-9]\d*)$/.exec(location.hash)?.[1]);
+
+function updateLanguageLink(n) {
+  if (!language) return;
+  language.hash = 'page-' + n;
+  language.setAttribute('aria-label', english ? '한국어 사용 설명서 ' + n + '쪽' : 'English manual, page ' + n);
+}
+
+// Keep deep links usable even while PDF.js is loading or if the PDF fails.
+updateLanguageLink(pageNumber() || 1);
 
 async function openManual() {
   const { getDocument, GlobalWorkerOptions, TextLayer } = await import('./pdfjs/pdf.min.js');
   GlobalWorkerOptions.workerSrc = new URL('./pdfjs/pdf.worker.min.js', import.meta.url).href;
-  const task = getDocument({ url: new URL('ko.pdf', location.href).href, useWasm: false, isEvalSupported: false });
+  const task = getDocument({ url: document.getElementById('pdf')?.href || 'ko.pdf', useWasm: false, isEvalSupported: false });
   task.onProgress = ({loaded,total}) => {
-    if (total > 0) notice.textContent = '한국어 사용 설명서를 여는 중… ' + (loaded/1000000).toFixed(1) + ' MB';
+    if (total > 0) notice.textContent = opening + ' ' + (loaded/1000000).toFixed(1) + ' MB';
   };
   const pdf = await task.promise;
   const pages = [];
@@ -16,11 +30,12 @@ async function openManual() {
   for (let n = 1; n <= pdf.numPages; n++) {
     const box = document.createElement('section');
     box.id = 'page-' + n;
-    box.setAttribute('aria-label', n + '쪽');
+    box.setAttribute('aria-label', english ? 'Page ' + n : n + '쪽');
+    box.tabIndex = -1;
     box.className = 'page';
     const loading = document.createElement('p');
     loading.className = 'loading';
-    loading.textContent = n + '쪽 준비 중…';
+    loading.textContent = english ? 'Loading page ' + n + '…' : n + '쪽 준비 중…';
     box.append(loading);
     main.append(box);
     picker.add(new Option(n + ' / ' + pdf.numPages, String(n)));
@@ -28,14 +43,37 @@ async function openManual() {
   }
   notice.hidden = true;
   picker.disabled = false;
-  picker.onchange = () => { location.hash = 'page-' + picker.value; };
-  document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  function showPage(n) {
+    picker.value = String(n);
+    updateLanguageLink(n);
+  }
+  function followHash() {
+    const page = pages[pageNumber() - 1];
+    if (page) {
+      showPage(page.n);
+      page.box.scrollIntoView();
+    }
+  }
+  picker.onchange = () => {
+    if (pageNumber() === Number(picker.value)) followHash();
+    else location.hash = 'page-' + picker.value;
+  };
+  addEventListener('hashchange', followHash);
+  followHash();
+  const header = document.querySelector('header');
   let pending = false;
   function syncPage() {
     pending = false;
-    const mid = window.innerHeight / 2;
-    const active = pages.find(p => p.box.getBoundingClientRect().bottom > mid) || pages[pages.length - 1];
-    picker.value = String(active.n);
+    // A tall phone can show two pages. Keep a page aligned under the header selected.
+    const mid = Math.min(window.innerHeight / 2, header.offsetHeight + pages[0].box.offsetHeight / 2);
+    const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+    let active = pages.find(p => p.box.getBoundingClientRect().bottom > mid);
+    if (bottom) {
+      const target = pages[pageNumber() - 1];
+      active = target && target.box.getBoundingClientRect().top >= header.offsetHeight - 1
+        ? target : pages[pages.length - 1];
+    }
+    if (active && picker.value !== String(active.n)) showPage(active.n);
   }
   addEventListener('scroll', () => {
     if (!pending) requestAnimationFrame(syncPage);
@@ -48,13 +86,17 @@ async function openManual() {
     const links = document.createElement('div');
     links.className = 'links';
     for (const annotation of await page.getAnnotations()) {
-      if (annotation.subtype !== 'Link' || !Array.isArray(annotation.dest)) continue;
-      const to = 1 + await pdf.getPageIndex(annotation.dest[0]);
+      if (annotation.subtype !== 'Link') continue;
+      const dest = typeof annotation.dest === 'string' ? await pdf.getDestination(annotation.dest) : annotation.dest;
+      if (!Array.isArray(dest) || dest[0] == null) continue;
+      const to = 1 + (Number.isInteger(dest[0]) ? dest[0] : await pdf.getPageIndex(dest[0]));
       if (to < 1 || to > pdf.numPages) continue;
       const [x,y,u,v] = viewport.convertToViewportRectangle(annotation.rect);
       const link = document.createElement('a');
       link.href = '#page-' + to;
-      link.setAttribute('aria-label', to === 2 ? '목차로 이동' : to + '쪽으로 이동');
+      link.setAttribute('aria-label', english
+        ? (to === 2 ? 'Go to contents' : 'Go to page ' + to)
+        : (to === 2 ? '목차로 이동' : to + '쪽으로 이동'));
       Object.assign(link.style, {
         left: Math.min(x,u) / viewport.width * 100 + '%', top: Math.min(y,v) / viewport.height * 100 + '%',
         width: Math.abs(x-u) / viewport.width * 100 + '%', height: Math.abs(y-v) / viewport.height * 100 + '%'

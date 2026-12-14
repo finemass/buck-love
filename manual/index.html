@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#151312">
 <title>한국어 사용 설명서 · I got your buck love</title>
 <link rel="icon" href="../assets/icon.png" type="image/png">
+<link rel="alternate" hreflang="en" href="en/">
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;scroll-padding-top:64px;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}
@@ -30,21 +31,24 @@ main{max-width:850px;margin:10px auto 36px}
 .links{pointer-events:none}
 .links a{position:absolute;pointer-events:auto;border-radius:3px}
 .links a:is(:focus-visible,:hover){background:#ffac592b;outline:2px solid #e89c51;outline-offset:-2px}
-@media(max-width:600px){nav{gap:10px;font-size:14px;padding:6px 9px}.brand span{display:none}select{padding:5px}main{margin-top:5px}.page{margin-bottom:6px}}
+@media(max-width:600px){nav{gap:10px;font-size:14px;padding:6px 9px;flex-wrap:wrap}.brand span{display:none}select{padding:5px}main{margin-top:5px}.page{margin-bottom:6px}}
+@media(max-width:380px){nav{gap:5px;padding-inline:6px}}
 </style>
+<noscript><style>#notice{display:none}</style></noscript>
 </head>
 <body>
 <header>
 <nav aria-label="매뉴얼 탐색">
-  <a href="../#manual" class="brand" aria-label="제품 소개로 돌아가기"><img src="../assets/icon.png" alt="" width="29" height="29"><span lang="en">I got your buck love</span></a>
+  <a href="../#manual" class="brand" aria-label="I got your buck love 제품 소개로 돌아가기"><img src="../assets/icon.png" alt="" width="29" height="29"><span lang="en">I got your buck love</span></a>
   <a href="#page-2">목차</a>
-  <select aria-label="쪽 이동" id="picker" disabled><option>1 / 32</option></select>
-  <a href="ko.pdf">원본 PDF</a>
+  <select aria-label="쪽 이동" id="picker" aria-controls="pages" disabled><option>1 / 32</option></select>
+  <a href="ko.pdf?v=034" id="pdf" type="application/pdf">원본 PDF</a>
+  <a href="en/#page-1" id="language" lang="en" hreflang="en">English</a>
 </nav>
 </header>
 <p role="status" id="notice">한국어 사용 설명서를 여는 중…</p>
-<main aria-label="I got your buck love 한국어 사용 설명서"></main>
-<noscript><p class="loading"><a href="ko.pdf">원본 PDF 열기</a></p></noscript>
-<script type="module" src="reader.js"></script>
+<main id="pages" aria-label="I got your buck love 한국어 사용 설명서"></main>
+<noscript><p class="loading"><a href="ko.pdf?v=034">원본 PDF 열기</a></p></noscript>
+<script type="module" src="reader.js?v=034"></script>
 </body>
 </html>

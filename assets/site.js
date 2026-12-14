@@ -2,9 +2,19 @@
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const menu = $('.menu'), nav = $('nav'), header = $('header');
+const openMenuLabel = menu.getAttribute('aria-label');
+const language = $('.language');
+const languagePath = language?.getAttribute('href');
+function matchSection() {
+  if (!language) return;
+  const hash = document.getElementById(location.hash.slice(1)) ? location.hash : '';
+  language.setAttribute('href', languagePath + hash);
+}
+window.addEventListener('hashchange', matchSection);
+matchSection();
 function setOpen(open) {
   menu.setAttribute('aria-expanded', String(open));
-  menu.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+  menu.setAttribute('aria-label', open && menu.dataset.close ? menu.dataset.close : openMenuLabel);
   nav.classList.toggle('open', open);
 }
 menu.onclick = () => {
@@ -25,20 +35,21 @@ header.addEventListener('focusout', event => {
   if (event.relatedTarget && !header.contains(event.relatedTarget)) setOpen(false);
 });
 const notes = $('#notes'), toggle = $('.template');
+const showTemplate = toggle.firstChild.textContent;
 toggle.onclick = () => {
   notes.hidden = !notes.hidden;
   toggle.setAttribute('aria-expanded', String(!notes.hidden));
-  toggle.firstChild.textContent = notes.hidden ? '피드백 작성 양식 보기 ' : '피드백 작성 양식 닫기 ';
+  toggle.firstChild.textContent = notes.hidden || !toggle.dataset.close ? showTemplate : toggle.dataset.close + ' ';
 };
 $('.copy').onclick = async () => {
   const field = $('textarea'), status = $('[role=status]');
   try {
     await navigator.clipboard.writeText(field.value);
-    status.textContent = '복사했습니다.';
+    status.textContent = status.dataset.copied;
   } catch {
     field.focus();
     field.select();
-    status.textContent = '선택한 텍스트를 복사해 주세요.';
+    status.textContent = status.dataset.select;
   }
 };
 const steps = all('.steps article'), arts = all('.art'), labels = all('.path span');
