@@ -382,3 +382,23 @@ footer p{font-size:13px;margin-top:20px;color:#a7a39e}
  .manual p{font-size:16px}
  .manual .downloads{margin-top:21px}
 }
+
+/* Keep the extra navigation item clear of the brand and language switch. */
+@media(min-width:851px) and (max-width:1200px){
+ .bar nav{position:static;transform:none;gap:clamp(12px,1.82vw,22px);font-size:14px;white-space:nowrap;margin-inline:auto}
+ .bar .language{margin-left:0}
+}
+@media(min-width:851px) and (max-width:940px){
+ .bar{width:94%}
+ .bar nav{font-size:13px}
+ .bar .language{margin-right:4px}
+ .bar .beta-link{padding:9px 12px;gap:6px;font-size:13px}
+}
+.support-intro{max-width:1020px;margin:34px auto 0;padding:38px 0 0;border-top:1px solid #ffffff4a;display:flex;align-items:center;justify-content:space-between;gap:26px}
+.support-intro h2{font-size:clamp(28px,2.65vw,42px);letter-spacing:-.055em;margin:17px 0 12px}
+.support-intro p{font-size:clamp(16px,1.22vw,21px);color:var(--muted);line-height:1.65;max-width:36em;text-wrap:pretty}
+.support-intro .pill{flex:none;margin:0}
+@media(max-width:740px),(max-aspect-ratio:4/5) and (max-width:1050px){
+ .support-intro{display:block;padding-top:30px;margin-top:24px}
+ .support-intro .pill{margin-top:20px}
+}
