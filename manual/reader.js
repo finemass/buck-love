@@ -1,21 +1,11 @@
 const main = document.querySelector('main');
 const picker = document.getElementById('picker');
 const notice = document.getElementById('notice');
-const language = document.getElementById('language');
 const english = document.documentElement.lang === 'en';
 const opening = notice.textContent;
 const failText = english ? 'The manual could not be displayed. Open the PDF above.'
                          : '매뉴얼을 표시할 수 없습니다. 위의 원본 PDF를 열어 주세요.';
 const pageNumber = () => Number(/^#page-([1-9]\d*)$/.exec(location.hash)?.[1]);
-
-function updateLanguageLink(n) {
-  if (!language) return;
-  language.hash = 'page-' + n;
-  language.setAttribute('aria-label', english ? '한국어 사용 설명서 ' + n + '쪽' : 'English manual, page ' + n);
-}
-
-// Keep deep links usable even while PDF.js is loading or if the PDF fails.
-updateLanguageLink(pageNumber() || 1);
 
 async function openManual() {
   const { getDocument, GlobalWorkerOptions, TextLayer } = await import('./pdfjs/pdf.min.js');
@@ -45,7 +35,6 @@ async function openManual() {
   picker.disabled = false;
   function showPage(n) {
     picker.value = String(n);
-    updateLanguageLink(n);
   }
   function followHash() {
     const page = pages[pageNumber() - 1];

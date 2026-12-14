@@ -26,8 +26,6 @@ header.solid{background:#0c0a09ed;backdrop-filter:blur(18px);-webkit-backdrop-fi
 .brand{gap:11px;font-size:20px;font-weight:650;letter-spacing:-.055em;line-height:1.1}
 .brand img{width:34px;border-radius:22%;box-shadow:0 0 0 1px #fff3}
 .bar .brand,.beta-link{white-space:nowrap}
-.language{margin-left:auto;margin-right:16px;display:grid;place-items:center;min-width:40px;min-height:44px;color:#ededeb;font:600 14px/1.2 var(--mono);letter-spacing:.04em}
-.language:hover,.language:focus-visible{color:var(--amber)}
 nav{position:absolute;left:50%;transform:translateX(-50%);gap:clamp(28px,3vw,60px);font-size:15px;font-weight:500;color:#dedbd7}
 nav a{padding:12px 0;transition:color .25s}
 nav a[aria-current],nav a:hover,.scroll:hover{color:var(--amber)}
@@ -146,7 +144,6 @@ footer p{font-size:13px;margin-top:20px;color:#a7a39e}
 @media(max-width:1050px){
  :root{--head:70px;--side:6vw}
  nav{left:51%;gap:21px;font-size:14px}
- .language{margin-right:9px}
  .brand{font-size:18px}
  .sequence{grid-template-columns:51% 43%;gap:6%}
 
@@ -155,7 +152,7 @@ footer p{font-size:13px;margin-top:20px;color:#a7a39e}
 @media(max-width:850px){
  :root{--head:66px}
  .bar{gap:18px;width:calc(100% - var(--side)*2)}
- .language{margin-right:0}
+ .bar .beta-link{margin-left:auto}
  .menu{display:grid;align-content:center;justify-content:center;width:44px;height:44px;gap:6px;margin-right:-10px}
  .menu i{display:block;width:23px;height:1.5px;background:white;transition:transform .24s}
  .menu[aria-expanded="true"] i:first-child{transform:translateY(3.75px) rotate(45deg)}
@@ -215,7 +212,6 @@ footer p{font-size:13px;margin-top:20px;color:#a7a39e}
 }
 @media(max-width:550px){
  .bar{gap:9px;width:92%}
- .language{min-width:34px;font-size:13px}
 }
 @media(max-width:490px){
  :root{--head:62px}
@@ -383,15 +379,13 @@ footer p{font-size:13px;margin-top:20px;color:#a7a39e}
  .manual .downloads{margin-top:21px}
 }
 
-/* Keep the extra navigation item clear of the brand and language switch. */
+/* Keep the navigation clear of the brand and download link. */
 @media(min-width:851px) and (max-width:1200px){
  .bar nav{position:static;transform:none;gap:clamp(12px,1.82vw,22px);font-size:14px;white-space:nowrap;margin-inline:auto}
- .bar .language{margin-left:0}
 }
 @media(min-width:851px) and (max-width:940px){
  .bar{width:94%}
  .bar nav{font-size:13px}
- .bar .language{margin-right:4px}
  .bar .beta-link{padding:9px 12px;gap:6px;font-size:13px}
 }
 .support-intro{max-width:1020px;margin:34px auto 0;padding:38px 0 0;border-top:1px solid #ffffff4a;display:flex;align-items:center;justify-content:space-between;gap:26px}
