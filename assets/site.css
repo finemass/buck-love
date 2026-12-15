@@ -140,6 +140,12 @@ textarea{width:100%;resize:vertical;padding:12px;margin-top:12px;border:1px soli
 footer{border-top:1px solid var(--line);padding:52px 0}
 footer .wrap{justify-content:space-between;gap:30px;align-items:flex-start}
 footer p{font-size:13px;margin-top:20px;color:#a7a39e}
+footer .ir-links{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 16px;margin-top:20px;font-size:13px;line-height:1.65;color:var(--muted)}
+footer .ir-links strong{flex-basis:100%;color:var(--paper);font-weight:600}
+footer .ir-links a{color:#efc197;text-decoration:underline;text-decoration-color:#efc19780;text-underline-offset:3px}
+footer .ir-links a:hover,footer .ir-links a:focus-visible{color:var(--paper);text-decoration-color:currentColor}
+footer .ir-links span{flex-basis:100%;font-size:12px;color:#a7a39e}
+@media(max-width:640px){footer .ir-links{align-items:flex-start;flex-direction:column;gap:6px}footer .ir-links span,footer .ir-links strong{flex-basis:auto}}
 .up{flex:none}
 @media(max-width:1050px){
  :root{--head:70px;--side:6vw}
