@@ -31,8 +31,9 @@ main{max-width:850px;margin:10px auto 36px}
 .links{pointer-events:none}
 .links a{position:absolute;pointer-events:auto;border-radius:3px}
 .links a:is(:focus-visible,:hover){background:#ffac592b;outline:2px solid #e89c51;outline-offset:-2px}
-@media(max-width:600px){nav{gap:10px;font-size:14px;padding:6px 9px;flex-wrap:wrap}.brand span{display:none}select{padding:5px}main{margin-top:5px}.page{margin-bottom:6px}}
-@media(max-width:380px){nav{gap:5px;padding-inline:6px}#pdf span{display:none}}
+@media(max-width:660px){nav{gap:10px;font-size:14px;padding:6px 9px;flex-wrap:wrap}.brand span{display:none}select{padding:5px}main{margin-top:5px}.page{margin-bottom:6px}}
+@media(max-width:440px){nav{gap:5px;padding-inline:6px}#pdf span{display:none}}
+@media(max-width:359px){nav{font-size:13px;gap:4px}nav a{padding-inline:1px}}
 </style>
 <noscript><style>#notice{display:none}</style></noscript>
 </head>
@@ -43,6 +44,7 @@ main{max-width:850px;margin:10px auto 36px}
   <a href="#page-2">Contents</a>
   <select aria-label="Go to page" id="picker" aria-controls="pages" disabled><option>1 / 32</option></select>
   <a href="../en.pdf?v=036" id="pdf" type="application/pdf" aria-label="Open PDF"><span>Open&nbsp;</span>PDF</a>
+  <a href="../quick-start-en.pdf" hreflang="en" type="application/pdf" target="_blank" rel="noopener noreferrer" aria-label="Quick start PDF · 3 pages (opens in a new tab)">Quick start</a>
 </nav>
 </header>
 <p role="status" id="notice">Opening the user manual…</p>
