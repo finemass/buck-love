@@ -558,6 +558,8 @@ dialog h3{font-size:16px;margin-bottom:6px}
 .email{gap:14px;flex-wrap:wrap}
 .email b{font-size:15px;font-weight:550}
 .email span,.feedback p{color:var(--dim)}
+.contact .email .general-mail{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);text-decoration:underline;text-decoration-color:#ffae6970;text-underline-offset:3px}
+.contact .email .general-mail:is(:hover,:focus-visible){color:var(--paper);text-decoration-color:currentColor}
 .feedback{text-align:right}
 .feedback a{display:inline-flex;align-items:center;color:var(--accent);min-height:32px}
 .feedback a:hover{text-decoration:underline;text-underline-offset:3px}
@@ -842,7 +844,7 @@ dialog details{border-top:0}
     </section>
     <div id="history"></div>
     <div class="contact">
-    <div class="email"><b data-en="Contact email">문의 이메일</b><span data-en="No address listed">등록된 주소 없음</span></div>
+    <div class="email"><b data-en="General inquiries">일반 문의</b><a class="general-mail" href="mailto:mesmili135@gmail.com">mesmili135@gmail.com</a></div>
     <div class="feedback">
       <a id="feedback" href="https://docs.google.com/forms/d/e/1FAIpQLSft59XZPB-a3Bicv8M4XeXC_doC9V87AMgslhkZVcojVX0BXQ/viewform" target="_blank" rel="noopener noreferrer" data-en="Buck Love · Anonymous feedback ↗">Buck Love · 익명 피드백 ↗</a>
       <p data-en="For product feedback only. Please leave out financial information.">제품 의견 전용입니다. 금융정보는 적지 마세요.</p>
