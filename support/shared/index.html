@@ -727,6 +727,17 @@ dialog details{border-top:0}
   margin: 0; text-wrap: balance;
 }
 #bank .pay-warning { display:block; color:#bdb0a4; }
+
+#bank .pay-account {
+  width: 100%; display:flex; flex-wrap:wrap; align-items:baseline; justify-content:center;
+  gap:3px 10px; padding:10px 0 0; border-top:1px solid #ffdeb226;
+}
+#bank .pay-account-label { color:#bdb0a4; font-size:12px; }
+#bank .pay-account-info { display:inline-flex; gap:7px; align-items:baseline; color:#f4ebe0; font-size:14px; white-space:nowrap; }
+#bank .pay-account-number {
+  font:600 14px/1.4 var(--mono); font-variant-numeric:tabular-nums;
+  letter-spacing:.015em; -webkit-user-select:all; user-select:all;
+}
 #bank .receipt { padding: 0 2px 17px; }
 #bank .receipt h3 { margin: 0 0 8px; font-size: 16px; font-weight: 650; }
 #bank .receipt-mail {
@@ -866,6 +877,10 @@ dialog details{border-top:0}
         <span data-en="Scan with your phone camera or the Naver Pay app.">휴대폰 카메라나 네이버페이 앱에서 QR을 스캔해 주세요.</span>
         <span class="pay-warning" data-en="Check the recipient in Naver Pay before confirming the transfer.">송금 전 네이버페이 화면에서 받는 분을 확인해 주세요.</span>
       </p>
+      <div class="pay-account">
+        <span class="pay-account-label" data-en="Bank transfer">계좌이체</span>
+        <span class="pay-account-info"><span lang="ko">토스뱅크</span><bdi class="pay-account-number" dir="ltr">100 043 214447</bdi></span>
+      </div>
     </div>
     <section class="receipt" aria-labelledby="receiptTitle">
       <h3 id="receiptTitle" data-en="Request transfer confirmation">후원 확인 문의</h3>
