@@ -192,7 +192,7 @@ footer .project-contact a:is(:hover,:focus-visible){color:var(--paper);text-deco
           <small class="buffer-note">ZIP에는 플러그인(Windows판은 독립 실행 앱 포함), 읽어 주세요 파일, 라이선스 안내가 들어 있습니다. 설치 방법은 <a href="#manual">사용 설명서</a>를 참고하세요.</small>
           <section class="startup" id="first-run" aria-labelledby="start-title">
             <h4 id="start-title">처음 실행할 때</h4>
-            <p id="beta-notes">macOS 빌드에는 임시 서명만 적용했고 Apple 공증을 받지 않았습니다. Windows 빌드는 코드 서명 전입니다. 처음 실행할 때 경고가 뜰 수 있습니다. Windows판은 AVX2를 지원하는 프로세서(대략 2013년 이후)가 필요합니다. Windows판은 Windows 10 또는 11(x64)용이고, Microsoft Visual C++ 패키지를 따로 설치하지 않아도 열리게 만들었습니다. 프로그램 파일에서 확인한 것이며, 실제 Windows PC에서 열어 보지는 않았습니다. Windows 앱은 되울림을 막으려고 처음에 입력이 꺼져 있습니다. 창 위쪽 노란 줄의 Settings에서 켜세요.</p>
+            <p id="beta-notes">macOS ZIP은 12월 28일 낮 12시에 바꿨습니다(AU 수정). 그 전에 받은 AU는 다시 받아 바꿔 주세요. VST3와 Windows판은 그대로입니다. macOS 빌드에는 임시 서명만 적용했고 Apple 공증을 받지 않았습니다. Windows 빌드는 코드 서명 전입니다. 처음 실행할 때 경고가 뜰 수 있습니다. Windows판은 AVX2를 지원하는 프로세서(대략 2013년 이후)가 필요합니다. Windows판은 Windows 10 또는 11(x64)용이고, Microsoft Visual C++ 패키지를 따로 설치하지 않아도 열리게 만들었습니다. 프로그램 파일에서 확인한 것이며, 실제 Windows PC에서 열어 보지는 않았습니다. Windows 앱은 되울림을 막으려고 처음에 입력이 꺼져 있습니다. 창 위쪽 노란 줄의 Settings에서 켜세요.</p>
             <details>
               <summary>macOS에서 ‘열지 않음’이 뜬다면</summary>
               <div>
@@ -203,7 +203,7 @@ footer .project-contact a:is(:hover,:focus-visible){color:var(--paper);text-deco
                 </ol>
                 <p>AU나 VST3는 DAW에서 처음 불러올 때 별도 승인이 필요할 수 있습니다. 해당 플러그인을 확인한 뒤 승인하고 DAW에서 다시 검색하세요.</p>
                 <p>파일이 손상됐거나 악성 소프트웨어가 발견됐다는 경고가 뜨면 실행하지 마세요.</p>
-                <span>macOS ZIP · SHA-256</span><code>9526108cdb33f59b581b1efa0bd17ab2ce7cad2fc04ce330064bac91a592d6b7</code>
+                <span>macOS ZIP · SHA-256</span><code>5c13b461e0ac7cb7c3e0695fd44c87d6044ee3cc1d02a5fb6bfa85e1f901ed27</code>
               </div>
             </details>
             <details>
@@ -222,7 +222,7 @@ footer .project-contact a:is(:hover,:focus-visible){color:var(--paper);text-deco
           <small class="buffer-note">입력 레벨 맞추기 · 오디오 인터페이스의 게인을 끝까지 내리고, 인터페이스 설명서에 적힌 악기 입력의 최대 레벨(dBu)을 Settings → Input의 Full-scale input에 넣은 뒤 Calibrate input level을 켜세요. 소리가 커지고 더 찌그러지니 먼저 스피커와 헤드폰 음량을 낮추세요. 기본값(꺼짐)은 바꾸지 않았습니다.</small>
           <small class="buffer-note">'My Favorite'로 저장한 프로젝트도 저장한 설정으로 열리며, 소리는 다른 0.3.6 프로젝트와 같은 방식으로 바뀝니다. 이 프로그램 자체는 이제 목록에 없습니다. VST3에서 이런 프로젝트를 연 다음 Wide Echo로 바꾸려면 호스트 목록이 아니라 플러그인 창에서 고르세요. 그런 프로젝트에서 다른 프로그램으로 바꿀 때 Master가 -3.3 dB 그대로이면, 앞에 저장해 둔 값으로 돌아가 소리 크기가 달라질 수 있습니다.</small>
           <small class="buffer-note">옛 판의 프로젝트를 열면 저장한 설정이 옵니다. DAW의 프로그램 목록은 그 목록에서 프로그램을 다시 고를 때까지 다른 이름을 보일 수 있습니다.</small>
-          <small class="buffer-note">이 판에서 저장한 프로젝트를 AU로 열 때 음악 프로그램이 같은 프로그램 번호를 다시 보내면, 돌려 둔 노브가 그 프로그램의 처음 값으로 돌아갑니다. 공개판 0.3.6도 같습니다. 시험 프로그램에서 확인했고, 실제 음악 프로그램이 번호를 다시 보내는지는 시험하지 않았습니다.</small>
+          <small class="buffer-note">AU로 프로젝트를 연 직후 1초 동안은 DAW가 지금 프로그램의 번호를 다시 보내도 따르지 않아, 돌려 둔 노브가 남습니다. 그 1초 안에는 DAW의 목록에서 같은 프로그램을 골라도 아무 일이 없습니다. 1초가 지난 뒤에 보내면 그 프로그램의 처음 값으로 돌아갑니다. 자체 시험 프로그램에서 확인했고, 실제 DAW에서는 해 보지 않았습니다.</small>
           <small class="buffer-note">VST3에서 플러그인 창으로 프로그램을 고르면 DAW가 읽는 프로그램 번호는 옛 것 그대로라서, DAW의 목록에 창과 다른 이름이 보일 수 있습니다(자체 시험 프로그램에서 본 것이며, 실제 DAW에서는 해 보지 않았습니다).</small>
           <small class="buffer-note">창에서 프로그램을 바꾼 뒤 저장한 프로젝트는, DAW가 옛 프로그램 번호를 다시 보내면 그 번호의 프로그램으로 바뀝니다(자체 시험 프로그램에서 확인했고, 실제 DAW가 번호를 다시 보내는지는 시험하지 않았습니다). 연 뒤에 소리를 한 번 확인하세요.</small>
           <small class="buffer-note">AU에서는 DAW의 프로그램 이름 칸이 비어 보일 수 있습니다.</small>

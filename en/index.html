@@ -192,7 +192,7 @@ footer .project-contact a:is(:hover,:focus-visible){color:var(--paper);text-deco
           <small class="buffer-note">Each ZIP contains the plug-ins (the Windows ZIP also has the standalone app), a read-me file and licence notices. See the <a href="#manual">manual</a> for setup instructions.</small>
           <section class="startup" id="first-run" aria-labelledby="start-title">
             <h4 id="start-title">First launch</h4>
-            <p id="beta-notes">The macOS build has an ad hoc signature and hasn’t been notarized by Apple. The Windows build is unsigned. You may see a warning the first time you open it. The Windows build needs a processor with AVX2 (about 2013 or later). The Windows build is for Windows 10 or 11 (x64) and is made to open without Microsoft's Visual C++ package. That was checked in the program files; it has not been opened on a real Windows PC. The Windows app starts with its input muted to avoid feedback. Switch it on under Settings in the yellow bar at the top of its window.</p>
+            <p id="beta-notes">The macOS ZIP was replaced on 28 December at noon, Korean time (AU fix). If you downloaded it earlier, replace the AU. VST3 and the Windows build are unchanged. The macOS build has an ad hoc signature and hasn’t been notarized by Apple. The Windows build is unsigned. You may see a warning the first time you open it. The Windows build needs a processor with AVX2 (about 2013 or later). The Windows build is for Windows 10 or 11 (x64) and is made to open without Microsoft's Visual C++ package. That was checked in the program files; it has not been opened on a real Windows PC. The Windows app starts with its input muted to avoid feedback. Switch it on under Settings in the yellow bar at the top of its window.</p>
             <details>
               <summary>If macOS won’t open the app</summary>
               <div>
@@ -203,7 +203,7 @@ footer .project-contact a:is(:hover,:focus-visible){color:var(--paper);text-deco
                 </ol>
                 <p>When you first load the AU or VST3, macOS may ask you to approve it separately. Verify the plug-in before approving it, then rescan in your DAW.</p>
                 <p>If the warning says the file is damaged or contains malware, do not open it.</p>
-                <span>macOS ZIP · SHA-256</span><code>9526108cdb33f59b581b1efa0bd17ab2ce7cad2fc04ce330064bac91a592d6b7</code>
+                <span>macOS ZIP · SHA-256</span><code>5c13b461e0ac7cb7c3e0695fd44c87d6044ee3cc1d02a5fb6bfa85e1f901ed27</code>
               </div>
             </details>
             <details>
@@ -222,7 +222,7 @@ footer .project-contact a:is(:hover,:focus-visible){color:var(--paper);text-deco
           <small class="buffer-note">Input level · Turn your audio interface's gain fully down, enter its maximum instrument input level in dBu (from its manual) in Full-scale input under Settings → Input, and switch Calibrate input level on. It gets louder and dirtier, so turn your speakers and headphones down first. The default (off) is unchanged.</small>
           <small class="buffer-note">Projects saved in "My Favorite" still open with their saved settings; their sound changes in the same way as that of other 0.3.6 projects. The program itself is no longer offered. In VST3, to go from such a project to Wide Echo, choose it in the plug-in's window, not in the host's list. When you leave such a project for another program with Master still at -3.3 dB, Master returns to the earlier saved value and the level can change.</small>
           <small class="buffer-note">When you open a project from an older version, your saved settings stay. The DAW's own program list may show a different name until you pick a program in that list.</small>
-          <small class="buffer-note">When a project saved with this version is opened in the AU and your DAW sends the same program number again, the knobs you had turned go back to that program's starting values. The public 0.3.6 does the same. Checked with a test program; whether any real DAW sends the number again has not been tested.</small>
+          <small class="buffer-note">For one second after a project opens in the AU, the running program's number is ignored if your DAW sends it again, so the knobs you had turned stay. In that second, picking the same program in the DAW's list does nothing. If the number comes later, the program's starting values return. Checked in our own test host; no real DAW tried.</small>
           <small class="buffer-note">In VST3, when you pick a program in the plug-in's window, the program number the DAW reads stays the old one, so the DAW's own list can show another name than the window (seen in our own test host; no real DAW tried).</small>
           <small class="buffer-note">If you changed the program in the plug-in's window before saving and the DAW sends the old program number again, that number's program replaces your sound. Seen in our own test host; whether a real DAW sends the number again was not tested. Check the sound after opening.</small>
           <small class="buffer-note">In the AU, the DAW's program name field can look empty.</small>
